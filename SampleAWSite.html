@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdviceWorks | Platform Overview</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- VARIABLES --- */
+        :root {
+            --primary-blue: #005696;
+            --dark-blue: #003366;
+            --accent-blue: #0077cc;
+            --light-gray: #f4f4f4;
+            --text-gray: #555;
+            --white: #ffffff;
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .btn-join {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-join:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: var(--white);
+            padding: 100px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Centered since image is removed */
+            text-align: center;      /* Centered text */
+            min-height: 400px;
+        }
+
+        .hero-content {
+            max-width: 800px; /* Limits width for readability */
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            text-align: left;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-card h3::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-blue);
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 16px;
+        }
+
+        /* --- CLIENT VIEW SECTION (Simplified) --- */
+        .client-section {
+            background-color: var(--light-gray);
+            padding: 80px 5%;
+            text-align: center; /* Centered text */
+        }
+
+        .client-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .client-text h2 {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        /* --- CTA BOTTOM --- */
+        .cta-bottom {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .cta-bottom h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .cta-bottom p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .contact-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            min-width: 250px;
+        }
+
+        .contact-card h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .contact-card a {
+            color: var(--accent-blue);
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #999;
+            padding: 40px 5%;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .disclaimer {
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 20px;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AdviceWorks</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Business Models</a></li>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Insights</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+        <div class="nav-buttons">
+            <a href="#" class="btn-login">Login</a>
+            <a href="#" class="btn-join">Join Us</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sample AdviceWorks Portal</h1>
+            <h2>We take your growth seriously.</h2>
+            <p class="hero-description">
+                AdviceWorks is an all-in-one, interactive workspace that builds ease back into your business. Its integrations and automations simplify operations, drive growth, and facilitate deeper client collaborations.
+            </p>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>AdviceWorks helps you grow more with less work</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>End-to-end digital workflows</h3>
+                <p>Manage account opening, money movement, automated processing, and pre-filled forms—all in one platform for a faster, more efficient experience.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Comprehensive reports & analytics</h3>
+                <p>Get instant access to your analytics dashboard with detailed reporting on AUA, revenue, product mix, client data, and your full book of business.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Advanced integrations</h3>
+                <p>Log in once to access a cohesive ecosystem of over 25 tools, including MoneyGuidePro, Albridge, Docupace, Nitrogen, Salesforce, Redtail, and more.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Engaging client interactions</h3>
+                <p>Drive wallet-share opportunities with a big-picture planning platform where clients can link all their outside accounts, update goals, and track major life changes.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Ongoing feedback loop</h3>
+                <p>Cooperative development means your input directly drives enhancements—so AdviceWorks keeps working better for you.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="client-section">
+        <div class="client-text">
+            <h2>The total financial picture for your clients</h2>
+            <p>Clients can use the AdviceWorks client portal and mobile app for 24/7 access to their financial accounts, secure and private document storage, and collaboration with you in real-time to stay engaged with their financial future.</p>
+        </div>
+    </section>
+
+    <section class="cta-bottom">
+        <h2>It's what you do—and how you do it</h2>
+        <p>And AdviceWorks simply helps you do it better. Talk with one of our Business Development Specialists to explore how to create your signature solution stack.</p>
+        
+        <div class="contact-cards">
+            <div class="contact-card">
+                <h4>Matt Smith</h4>
+                <p>Business Development</p>
+                <a href="#">Contact Matt</a>
+            </div>
+            <div class="contact-card">
+                <h4>Jascha Wilson</h4>
+                <p>Business Development</p>
+                <a href="#">Contact Jascha</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="#">Contact Us</a>
+            <a href="#">FAQ</a>
+            <a href="#">Careers</a>
+            <a href="#">Press Room</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+        </div>
+        <div class="disclaimer">
+            <p>AdviceWorks is a registered trademark. All services provided are subject to relevant terms and conditions.</p>
+            <p style="margin-top:10px;">&copy; 2026 AdviceWorks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+                embeddedservice_bootstrap.init(
+                    '00Ddp0000025rc1',
+                    'w3spaces_messaging',
+                    'https://ceterafinancial--tranche1.sandbox.my.site.com/ESWw3spacesmessaging1767722427826',
+                    {
+                        scrt2URL: 'https://ceterafinancial--tranche1.sandbox.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
+    </script>
+    <script type='text/javascript' src='https://ceterafinancial--tranche1.sandbox.my.site.com/ESWw3spacesmessaging1767722427826/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+</body>
+</html>
